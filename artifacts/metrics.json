@@ -1,0 +1,2082 @@
+{
+  "generated_at_utc": "2026-12-25T18:08:09.095895+00:00",
+  "split": {
+    "strategy": "stratified_80_20",
+    "random_state": 42,
+    "n_total": 768,
+    "n_train": 614,
+    "n_test": 154,
+    "train_class_counts": {
+      "0": 400,
+      "1": 214
+    },
+    "test_class_counts": {
+      "0": 100,
+      "1": 54
+    },
+    "outer_cv_folds": 5,
+    "inner_cv_folds": 3
+  },
+  "selection": {
+    "rule": "Highest outer-CV mean ROC-AUC; prefer LogisticRegression if within 1 CV SD of top candidate.",
+    "top_candidate": "LogisticRegression__8_with_preg__balanced",
+    "top_cv_roc_auc_mean": 0.845111,
+    "top_cv_roc_auc_std": 0.014599,
+    "simplicity_cutoff": 0.830512,
+    "best_lr_candidate": "LogisticRegression__8_with_preg__balanced",
+    "best_lr_cv_roc_auc_mean": 0.845111,
+    "selected_model": "LogisticRegression__8_with_preg__balanced",
+    "reason": "Selected top candidate LogisticRegression__8_with_preg__balanced by outer-CV mean ROC-AUC (0.8451 \u00b1 0.0146).",
+    "final_best_params": {
+      "clf__C": 0.1
+    }
+  },
+  "threshold_selection": {
+    "criterion": "Maximize F1 score on outer out-of-fold CV predicted probabilities",
+    "threshold": 0.586955,
+    "oof_f1_at_threshold": 0.68642,
+    "oof_precision_at_threshold": 0.727749,
+    "oof_recall_at_threshold": 0.649533,
+    "oof_f1_at_05": 0.682927
+  },
+  "cv_comparison": [
+    {
+      "name": "LogisticRegression__8_with_preg__balanced",
+      "family": "LogisticRegression",
+      "class_weight": "balanced",
+      "use_pregnancies": true,
+      "n_features": 8,
+      "features": [
+        "Pregnancies",
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8451107419712072,
+      "cv_roc_auc_std": 0.014599239874858701,
+      "cv_roc_auc_folds": [
+        0.863081,
+        0.839535,
+        0.851163,
+        0.847965,
+        0.82381
+      ],
+      "cv_brier_mean": 0.1600135842277757,
+      "cv_brier_std": 0.012016885558372506,
+      "cv_f1_at_05_mean": 0.682340495670685,
+      "cv_accuracy_at_05_mean": 0.7671064907370384,
+      "oof_roc_auc": 0.8456658878504674,
+      "oof_brier": 0.15998632504392268,
+      "fold_best_params": [
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 0.5
+        },
+        {
+          "clf__C": 0.1
+        }
+      ]
+    },
+    {
+      "name": "LogisticRegression__8_with_preg__none",
+      "family": "LogisticRegression",
+      "class_weight": "none",
+      "use_pregnancies": true,
+      "n_features": 8,
+      "features": [
+        "Pregnancies",
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8443867663344408,
+      "cv_roc_auc_std": 0.01793830333452112,
+      "cv_roc_auc_folds": [
+        0.86657,
+        0.838663,
+        0.852907,
+        0.84564,
+        0.818155
+      ],
+      "cv_brier_mean": 0.150848637956201,
+      "cv_brier_std": 0.008958113938730378,
+      "cv_f1_at_05_mean": 0.6403585303585303,
+      "cv_accuracy_at_05_mean": 0.7800879648140744,
+      "oof_roc_auc": 0.8450817757009346,
+      "oof_brier": 0.15083041889502366,
+      "fold_best_params": [
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 0.1
+        }
+      ]
+    },
+    {
+      "name": "LogisticRegression__7_no_preg__balanced",
+      "family": "LogisticRegression",
+      "class_weight": "balanced",
+      "use_pregnancies": false,
+      "n_features": 7,
+      "features": [
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8427754706533775,
+      "cv_roc_auc_std": 0.02058658553810136,
+      "cv_roc_auc_folds": [
+        0.868605,
+        0.830233,
+        0.860756,
+        0.832558,
+        0.821726
+      ],
+      "cv_brier_mean": 0.16472222032324596,
+      "cv_brier_std": 0.015007402762510644,
+      "cv_f1_at_05_mean": 0.6888386718825013,
+      "cv_accuracy_at_05_mean": 0.7703585232573638,
+      "oof_roc_auc": 0.8386448598130841,
+      "oof_brier": 0.16468670818096123,
+      "fold_best_params": [
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 10.0
+        },
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 0.01
+        }
+      ]
+    },
+    {
+      "name": "SVM__8_with_preg__balanced",
+      "family": "SVM",
+      "class_weight": "balanced",
+      "use_pregnancies": true,
+      "n_features": 8,
+      "features": [
+        "Pregnancies",
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8403031561461793,
+      "cv_roc_auc_std": 0.015493498160648695,
+      "cv_roc_auc_folds": [
+        0.853198,
+        0.830814,
+        0.860756,
+        0.82907,
+        0.827679
+      ],
+      "cv_brier_mean": 0.1549716909127615,
+      "cv_brier_std": 0.00882689796431274,
+      "cv_f1_at_05_mean": 0.631350170415528,
+      "cv_accuracy_at_05_mean": 0.7621618019458882,
+      "oof_roc_auc": 0.8399415887850467,
+      "oof_brier": 0.15495997349733037,
+      "fold_best_params": [
+        {
+          "clf__estimator__C": 0.5,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 0.5,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 0.5,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 1.0,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 1.0,
+          "clf__estimator__gamma": 0.1
+        }
+      ]
+    },
+    {
+      "name": "RandomForest__8_with_preg__balanced",
+      "family": "RandomForest",
+      "class_weight": "balanced",
+      "use_pregnancies": true,
+      "n_features": 8,
+      "features": [
+        "Pregnancies",
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8391196013289036,
+      "cv_roc_auc_std": 0.02387552340061314,
+      "cv_roc_auc_folds": [
+        0.863663,
+        0.819477,
+        0.863663,
+        0.813081,
+        0.835714
+      ],
+      "cv_brier_mean": 0.16414441898595394,
+      "cv_brier_std": 0.013681626453758191,
+      "cv_f1_at_05_mean": 0.6953872635302718,
+      "cv_accuracy_at_05_mean": 0.765480474476876,
+      "oof_roc_auc": 0.8385046728971963,
+      "oof_brier": 0.16413579364200226,
+      "fold_best_params": [
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 5,
+          "clf__n_estimators": 200
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 5,
+          "clf__n_estimators": 300
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 5,
+          "clf__n_estimators": 300
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 5,
+          "clf__n_estimators": 300
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 2,
+          "clf__n_estimators": 300
+        }
+      ]
+    },
+    {
+      "name": "SVM__8_with_preg__none",
+      "family": "SVM",
+      "class_weight": "none",
+      "use_pregnancies": true,
+      "n_features": 8,
+      "features": [
+        "Pregnancies",
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8390877630121818,
+      "cv_roc_auc_std": 0.01318864494147151,
+      "cv_roc_auc_folds": [
+        0.840407,
+        0.838081,
+        0.860465,
+        0.827616,
+        0.828869
+      ],
+      "cv_brier_mean": 0.15463216547813619,
+      "cv_brier_std": 0.009585355347283366,
+      "cv_f1_at_05_mean": 0.656517364492048,
+      "cv_accuracy_at_05_mean": 0.7801146208183394,
+      "oof_roc_auc": 0.8408528037383177,
+      "oof_brier": 0.154623098079507,
+      "fold_best_params": [
+        {
+          "clf__estimator__C": 0.1,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 0.5,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 1.0,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 1.0,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 1.0,
+          "clf__estimator__gamma": 0.05
+        }
+      ]
+    },
+    {
+      "name": "RandomForest__8_with_preg__none",
+      "family": "RandomForest",
+      "class_weight": "none",
+      "use_pregnancies": true,
+      "n_features": 8,
+      "features": [
+        "Pregnancies",
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8379249723145072,
+      "cv_roc_auc_std": 0.021763453014950116,
+      "cv_roc_auc_folds": [
+        0.863081,
+        0.822384,
+        0.859302,
+        0.815988,
+        0.828869
+      ],
+      "cv_brier_mean": 0.15623047835195408,
+      "cv_brier_std": 0.009063526417410261,
+      "cv_f1_at_05_mean": 0.634955442983612,
+      "cv_accuracy_at_05_mean": 0.773610555777689,
+      "oof_roc_auc": 0.8361214953271028,
+      "oof_brier": 0.15622396769241242,
+      "fold_best_params": [
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 2,
+          "clf__n_estimators": 200
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 2,
+          "clf__n_estimators": 300
+        },
+        {
+          "clf__max_depth": 8,
+          "clf__min_samples_leaf": 5,
+          "clf__n_estimators": 200
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 2,
+          "clf__n_estimators": 200
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 2,
+          "clf__n_estimators": 200
+        }
+      ]
+    },
+    {
+      "name": "LogisticRegression__7_no_preg__none",
+      "family": "LogisticRegression",
+      "class_weight": "none",
+      "use_pregnancies": false,
+      "n_features": 7,
+      "features": [
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8373560354374309,
+      "cv_roc_auc_std": 0.02165256355966763,
+      "cv_roc_auc_folds": [
+        0.857849,
+        0.830523,
+        0.85843,
+        0.83343,
+        0.806548
+      ],
+      "cv_brier_mean": 0.1569068790479255,
+      "cv_brier_std": 0.010126174127525832,
+      "cv_f1_at_05_mean": 0.6368751637974251,
+      "cv_accuracy_at_05_mean": 0.7800613088098094,
+      "oof_roc_auc": 0.8337733644859814,
+      "oof_brier": 0.15689113203304803,
+      "fold_best_params": [
+        {
+          "clf__C": 0.01
+        },
+        {
+          "clf__C": 5.0
+        },
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 0.1
+        },
+        {
+          "clf__C": 0.1
+        }
+      ]
+    },
+    {
+      "name": "SVM__7_no_preg__none",
+      "family": "SVM",
+      "class_weight": "none",
+      "use_pregnancies": false,
+      "n_features": 7,
+      "features": [
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8353516057585825,
+      "cv_roc_auc_std": 0.028241096472010743,
+      "cv_roc_auc_folds": [
+        0.858721,
+        0.833721,
+        0.864535,
+        0.794186,
+        0.825595
+      ],
+      "cv_brier_mean": 0.15499570820713876,
+      "cv_brier_std": 0.013228817530542208,
+      "cv_f1_at_05_mean": 0.6479421812755146,
+      "cv_accuracy_at_05_mean": 0.7752099160335866,
+      "oof_roc_auc": 0.8356658878504672,
+      "oof_brier": 0.15498374893414604,
+      "fold_best_params": [
+        {
+          "clf__estimator__C": 0.5,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 1.0,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 0.5,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 5.0,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 5.0,
+          "clf__estimator__gamma": 0.05
+        }
+      ]
+    },
+    {
+      "name": "RandomForest__7_no_preg__balanced",
+      "family": "RandomForest",
+      "class_weight": "balanced",
+      "use_pregnancies": false,
+      "n_features": 7,
+      "features": [
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8351038205980066,
+      "cv_roc_auc_std": 0.025120386925889714,
+      "cv_roc_auc_folds": [
+        0.865407,
+        0.821512,
+        0.85814,
+        0.80814,
+        0.822321
+      ],
+      "cv_brier_mean": 0.16466537455854124,
+      "cv_brier_std": 0.014226817461891852,
+      "cv_f1_at_05_mean": 0.6979968944099378,
+      "cv_accuracy_at_05_mean": 0.7687058509929362,
+      "oof_roc_auc": 0.834964953271028,
+      "oof_brier": 0.1646525008764889,
+      "fold_best_params": [
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 2,
+          "clf__n_estimators": 300
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 5,
+          "clf__n_estimators": 300
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 2,
+          "clf__n_estimators": 200
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 5,
+          "clf__n_estimators": 300
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 2,
+          "clf__n_estimators": 200
+        }
+      ]
+    },
+    {
+      "name": "RandomForest__7_no_preg__none",
+      "family": "RandomForest",
+      "class_weight": "none",
+      "use_pregnancies": false,
+      "n_features": 7,
+      "features": [
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8340739202657808,
+      "cv_roc_auc_std": 0.025040013066892085,
+      "cv_roc_auc_folds": [
+        0.862209,
+        0.818023,
+        0.85843,
+        0.805814,
+        0.825893
+      ],
+      "cv_brier_mean": 0.15735178521490564,
+      "cv_brier_std": 0.009835004178595305,
+      "cv_f1_at_05_mean": 0.6287027417027418,
+      "cv_accuracy_at_05_mean": 0.7703451952552313,
+      "oof_roc_auc": 0.8333995327102804,
+      "oof_brier": 0.15734656627876978,
+      "fold_best_params": [
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 2,
+          "clf__n_estimators": 200
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 5,
+          "clf__n_estimators": 200
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 5,
+          "clf__n_estimators": 200
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 2,
+          "clf__n_estimators": 200
+        },
+        {
+          "clf__max_depth": 5,
+          "clf__min_samples_leaf": 2,
+          "clf__n_estimators": 300
+        }
+      ]
+    },
+    {
+      "name": "SVM__7_no_preg__balanced",
+      "family": "SVM",
+      "class_weight": "balanced",
+      "use_pregnancies": false,
+      "n_features": 7,
+      "features": [
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "cv_roc_auc_mean": 0.8330647840531562,
+      "cv_roc_auc_std": 0.024486688792137657,
+      "cv_roc_auc_folds": [
+        0.85843,
+        0.825291,
+        0.857849,
+        0.802326,
+        0.821429
+      ],
+      "cv_brier_mean": 0.1569043582491631,
+      "cv_brier_std": 0.011278544901948875,
+      "cv_f1_at_05_mean": 0.6359625524150208,
+      "cv_accuracy_at_05_mean": 0.7621884579501533,
+      "oof_roc_auc": 0.8333878504672896,
+      "oof_brier": 0.1568961133153781,
+      "fold_best_params": [
+        {
+          "clf__estimator__C": 0.5,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 0.5,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 0.1,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 5.0,
+          "clf__estimator__gamma": 0.05
+        },
+        {
+          "clf__estimator__C": 5.0,
+          "clf__estimator__gamma": 0.05
+        }
+      ]
+    }
+  ],
+  "baseline_cv": {
+    "name": "Original_RF_Baseline__7_no_preg__none",
+    "family": "OriginalRF",
+    "class_weight": "none",
+    "use_pregnancies": false,
+    "n_features": 7,
+    "features": [
+      "Glucose",
+      "BloodPressure",
+      "SkinThickness",
+      "Insulin",
+      "BMI",
+      "DiabetesPedigreeFunction",
+      "Age"
+    ],
+    "cv_roc_auc_mean": 0.8092130398671096,
+    "cv_roc_auc_std": 0.03016318364161277,
+    "cv_roc_auc_folds": [
+      0.843459,
+      0.804942,
+      0.831831,
+      0.766279,
+      0.799554
+    ],
+    "cv_brier_mean": 0.1665124513527922,
+    "cv_brier_std": 0.012551633719720985,
+    "cv_f1_at_05_mean": 0.6262363897734726,
+    "cv_accuracy_at_05_mean": 0.7638144742103159,
+    "oof_roc_auc": 0.8094918224299066,
+    "oof_brier": 0.16650667752442994
+  },
+  "test_evaluation": {
+    "bootstrap_iterations": 2000,
+    "winner_at_selected_threshold": {
+      "threshold": 0.586955,
+      "accuracy": 0.7207792207792207,
+      "precision": 0.6,
+      "recall": 0.6111111111111112,
+      "f1": 0.6055045871559633,
+      "roc_auc": 0.8103703703703704,
+      "brier_score": 0.18105209237351394,
+      "confusion_matrix": [
+        [
+          78,
+          22
+        ],
+        [
+          21,
+          33
+        ]
+      ],
+      "bootstrap_95_ci": {
+        "accuracy": {
+          "lower": 0.6494,
+          "upper": 0.7922,
+          "n_samples": 2000
+        },
+        "precision": {
+          "lower": 0.4706,
+          "upper": 0.7255,
+          "n_samples": 2000
+        },
+        "recall": {
+          "lower": 0.48,
+          "upper": 0.74,
+          "n_samples": 2000
+        },
+        "f1": {
+          "lower": 0.4906,
+          "upper": 0.7087,
+          "n_samples": 2000
+        },
+        "roc_auc": {
+          "lower": 0.7361,
+          "upper": 0.871,
+          "n_samples": 2000
+        },
+        "brier_score": {
+          "lower": 0.1487,
+          "upper": 0.2174,
+          "n_samples": 2000
+        }
+      }
+    },
+    "winner_at_05": {
+      "threshold": 0.5,
+      "accuracy": 0.7077922077922078,
+      "precision": 0.5714285714285714,
+      "recall": 0.6666666666666666,
+      "f1": 0.6153846153846154,
+      "roc_auc": 0.8103703703703704,
+      "brier_score": 0.18105209237351394,
+      "confusion_matrix": [
+        [
+          73,
+          27
+        ],
+        [
+          18,
+          36
+        ]
+      ],
+      "bootstrap_95_ci": {
+        "accuracy": {
+          "lower": 0.6362,
+          "upper": 0.7792,
+          "n_samples": 2000
+        },
+        "precision": {
+          "lower": 0.4444,
+          "upper": 0.6949,
+          "n_samples": 2000
+        },
+        "recall": {
+          "lower": 0.5385,
+          "upper": 0.7963,
+          "n_samples": 2000
+        },
+        "f1": {
+          "lower": 0.5091,
+          "upper": 0.7176,
+          "n_samples": 2000
+        },
+        "roc_auc": {
+          "lower": 0.7361,
+          "upper": 0.871,
+          "n_samples": 2000
+        },
+        "brier_score": {
+          "lower": 0.1487,
+          "upper": 0.2174,
+          "n_samples": 2000
+        }
+      }
+    },
+    "winner_oof_calibration_curve": {
+      "strategy": "quantile",
+      "n_bins_requested": 8,
+      "prob_true": [
+        0.0,
+        0.038961,
+        0.236842,
+        0.233766,
+        0.311688,
+        0.447368,
+        0.675325,
+        0.844156
+      ],
+      "prob_pred": [
+        0.079024,
+        0.161764,
+        0.247471,
+        0.352405,
+        0.461296,
+        0.587044,
+        0.774155,
+        0.91456
+      ]
+    },
+    "winner_curves": {
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.03,
+          0.03,
+          0.04,
+          0.04,
+          0.05,
+          0.05,
+          0.06,
+          0.06,
+          0.07,
+          0.07,
+          0.09,
+          0.09,
+          0.1,
+          0.1,
+          0.11,
+          0.11,
+          0.18,
+          0.18,
+          0.2,
+          0.2,
+          0.21,
+          0.21,
+          0.22,
+          0.22,
+          0.27,
+          0.27,
+          0.28,
+          0.28,
+          0.3,
+          0.3,
+          0.31,
+          0.31,
+          0.34,
+          0.34,
+          0.35,
+          0.35,
+          0.36,
+          0.36,
+          0.42,
+          0.42,
+          0.45,
+          0.45,
+          0.49,
+          0.49,
+          0.84,
+          0.84,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.018519,
+          0.092593,
+          0.092593,
+          0.111111,
+          0.111111,
+          0.166667,
+          0.166667,
+          0.314815,
+          0.314815,
+          0.333333,
+          0.333333,
+          0.37037,
+          0.37037,
+          0.407407,
+          0.407407,
+          0.462963,
+          0.462963,
+          0.481481,
+          0.481481,
+          0.5,
+          0.5,
+          0.555556,
+          0.555556,
+          0.592593,
+          0.592593,
+          0.666667,
+          0.666667,
+          0.703704,
+          0.703704,
+          0.740741,
+          0.740741,
+          0.777778,
+          0.777778,
+          0.814815,
+          0.814815,
+          0.851852,
+          0.851852,
+          0.87037,
+          0.87037,
+          0.888889,
+          0.888889,
+          0.925926,
+          0.925926,
+          0.944444,
+          0.944444,
+          0.981481,
+          0.981481,
+          1.0,
+          1.0
+        ],
+        "thresholds": [
+          null,
+          0.99517,
+          0.939961,
+          0.917205,
+          0.916755,
+          0.911534,
+          0.90013,
+          0.887132,
+          0.844832,
+          0.843304,
+          0.839377,
+          0.831397,
+          0.810305,
+          0.807403,
+          0.785116,
+          0.780093,
+          0.759131,
+          0.74206,
+          0.733622,
+          0.663045,
+          0.653034,
+          0.643094,
+          0.608849,
+          0.607851,
+          0.601242,
+          0.597917,
+          0.543296,
+          0.507941,
+          0.496246,
+          0.49409,
+          0.489484,
+          0.473029,
+          0.461131,
+          0.460872,
+          0.448423,
+          0.40449,
+          0.390598,
+          0.38807,
+          0.385226,
+          0.37601,
+          0.369773,
+          0.293135,
+          0.288412,
+          0.286497,
+          0.269452,
+          0.240784,
+          0.222071,
+          0.102758,
+          0.094854,
+          0.02901
+        ]
+      },
+      "calibration_curve": {
+        "strategy": "quantile",
+        "n_bins_requested": 8,
+        "prob_true": [
+          0.05,
+          0.0,
+          0.105263,
+          0.368421,
+          0.421053,
+          0.526316,
+          0.578947,
+          0.75
+        ],
+        "prob_pred": [
+          0.075418,
+          0.143,
+          0.219821,
+          0.34092,
+          0.483554,
+          0.626525,
+          0.789766,
+          0.910063
+        ]
+      }
+    },
+    "baseline_at_05": {
+      "threshold": 0.5,
+      "accuracy": 0.7662337662337663,
+      "precision": 0.6956521739130435,
+      "recall": 0.5925925925925926,
+      "f1": 0.64,
+      "roc_auc": 0.8094444444444444,
+      "brier_score": 0.16622954545454546,
+      "confusion_matrix": [
+        [
+          86,
+          14
+        ],
+        [
+          22,
+          32
+        ]
+      ],
+      "bootstrap_95_ci": {
+        "accuracy": {
+          "lower": 0.6948,
+          "upper": 0.8312,
+          "n_samples": 2000
+        },
+        "precision": {
+          "lower": 0.56,
+          "upper": 0.8236,
+          "n_samples": 2000
+        },
+        "recall": {
+          "lower": 0.4643,
+          "upper": 0.7193,
+          "n_samples": 2000
+        },
+        "f1": {
+          "lower": 0.5227,
+          "upper": 0.7434,
+          "n_samples": 2000
+        },
+        "roc_auc": {
+          "lower": 0.7349,
+          "upper": 0.874,
+          "n_samples": 2000
+        },
+        "brier_score": {
+          "lower": 0.1338,
+          "upper": 0.2012,
+          "n_samples": 2000
+        }
+      }
+    },
+    "baseline_curves": {
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.02,
+          0.02,
+          0.03,
+          0.03,
+          0.03,
+          0.04,
+          0.04,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.06,
+          0.06,
+          0.08,
+          0.1,
+          0.1,
+          0.11,
+          0.11,
+          0.11,
+          0.12,
+          0.12,
+          0.13,
+          0.14,
+          0.14,
+          0.15,
+          0.15,
+          0.17,
+          0.17,
+          0.19,
+          0.21,
+          0.21,
+          0.24,
+          0.26,
+          0.26,
+          0.27,
+          0.27,
+          0.28,
+          0.29,
+          0.3,
+          0.31,
+          0.31,
+          0.34,
+          0.36,
+          0.37,
+          0.38,
+          0.41,
+          0.42,
+          0.42,
+          0.44,
+          0.45,
+          0.46,
+          0.5,
+          0.51,
+          0.54,
+          0.57,
+          0.62,
+          0.63,
+          0.66,
+          0.68,
+          0.7,
+          0.71,
+          0.74,
+          0.78,
+          0.81,
+          0.84,
+          0.86,
+          0.91,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.018519,
+          0.037037,
+          0.037037,
+          0.055556,
+          0.092593,
+          0.111111,
+          0.111111,
+          0.148148,
+          0.148148,
+          0.185185,
+          0.203704,
+          0.222222,
+          0.240741,
+          0.240741,
+          0.259259,
+          0.296296,
+          0.314815,
+          0.351852,
+          0.37037,
+          0.37037,
+          0.407407,
+          0.407407,
+          0.407407,
+          0.425926,
+          0.444444,
+          0.462963,
+          0.5,
+          0.518519,
+          0.555556,
+          0.555556,
+          0.574074,
+          0.592593,
+          0.611111,
+          0.62963,
+          0.62963,
+          0.648148,
+          0.648148,
+          0.648148,
+          0.666667,
+          0.666667,
+          0.666667,
+          0.685185,
+          0.685185,
+          0.722222,
+          0.722222,
+          0.740741,
+          0.777778,
+          0.777778,
+          0.814815,
+          0.814815,
+          0.814815,
+          0.814815,
+          0.833333,
+          0.833333,
+          0.851852,
+          0.888889,
+          0.888889,
+          0.888889,
+          0.907407,
+          0.907407,
+          0.925926,
+          0.925926,
+          0.925926,
+          0.925926,
+          0.925926,
+          0.944444,
+          0.944444,
+          0.944444,
+          0.981481,
+          0.981481,
+          0.981481,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "thresholds": [
+          null,
+          0.91,
+          0.88,
+          0.875,
+          0.865,
+          0.86,
+          0.83,
+          0.825,
+          0.785,
+          0.76,
+          0.75,
+          0.745,
+          0.74,
+          0.735,
+          0.73,
+          0.725,
+          0.715,
+          0.7,
+          0.67,
+          0.665,
+          0.66,
+          0.645,
+          0.625,
+          0.615,
+          0.6,
+          0.59,
+          0.585,
+          0.58,
+          0.55,
+          0.535,
+          0.525,
+          0.515,
+          0.51,
+          0.49,
+          0.47,
+          0.465,
+          0.45,
+          0.43,
+          0.425,
+          0.415,
+          0.41,
+          0.395,
+          0.385,
+          0.37,
+          0.365,
+          0.355,
+          0.35,
+          0.345,
+          0.34,
+          0.335,
+          0.285,
+          0.28,
+          0.275,
+          0.265,
+          0.23,
+          0.225,
+          0.21,
+          0.2,
+          0.195,
+          0.185,
+          0.16,
+          0.155,
+          0.14,
+          0.125,
+          0.115,
+          0.11,
+          0.105,
+          0.09,
+          0.085,
+          0.075,
+          0.055,
+          0.045,
+          0.04,
+          0.035,
+          0.03,
+          0.02,
+          0.0
+        ]
+      },
+      "calibration_curve": {
+        "strategy": "quantile",
+        "n_bins_requested": 8,
+        "prob_true": [
+          0.043478,
+          0.166667,
+          0.055556,
+          0.277778,
+          0.4,
+          0.473684,
+          0.684211,
+          0.736842
+        ],
+        "prob_pred": [
+          0.020435,
+          0.076389,
+          0.136944,
+          0.234167,
+          0.361,
+          0.484737,
+          0.636842,
+          0.798684
+        ]
+      }
+    },
+    "deployed_at_selected_threshold": {
+      "threshold": 0.360091,
+      "accuracy": 0.7337662337662337,
+      "precision": 0.6101694915254238,
+      "recall": 0.6666666666666666,
+      "f1": 0.6371681415929203,
+      "roc_auc": 0.8103703703703704,
+      "brier_score": 0.17374026966329628,
+      "confusion_matrix": [
+        [
+          77,
+          23
+        ],
+        [
+          18,
+          36
+        ]
+      ],
+      "bootstrap_95_ci": {
+        "accuracy": {
+          "lower": 0.6623,
+          "upper": 0.8052,
+          "n_samples": 2000
+        },
+        "precision": {
+          "lower": 0.4902,
+          "upper": 0.7333,
+          "n_samples": 2000
+        },
+        "recall": {
+          "lower": 0.5385,
+          "upper": 0.7963,
+          "n_samples": 2000
+        },
+        "f1": {
+          "lower": 0.5283,
+          "upper": 0.7368,
+          "n_samples": 2000
+        },
+        "roc_auc": {
+          "lower": 0.7361,
+          "upper": 0.8714,
+          "n_samples": 2000
+        },
+        "brier_score": {
+          "lower": 0.1404,
+          "upper": 0.2098,
+          "n_samples": 2000
+        }
+      }
+    },
+    "deployed_at_05": {
+      "threshold": 0.5,
+      "accuracy": 0.6883116883116883,
+      "precision": 0.5652173913043478,
+      "recall": 0.48148148148148145,
+      "f1": 0.52,
+      "roc_auc": 0.8103703703703704,
+      "brier_score": 0.17374026966329628,
+      "confusion_matrix": [
+        [
+          80,
+          20
+        ],
+        [
+          28,
+          26
+        ]
+      ],
+      "bootstrap_95_ci": {
+        "accuracy": {
+          "lower": 0.6169,
+          "upper": 0.7597,
+          "n_samples": 2000
+        },
+        "precision": {
+          "lower": 0.4167,
+          "upper": 0.7046,
+          "n_samples": 2000
+        },
+        "recall": {
+          "lower": 0.3469,
+          "upper": 0.6154,
+          "n_samples": 2000
+        },
+        "f1": {
+          "lower": 0.3913,
+          "upper": 0.6306,
+          "n_samples": 2000
+        },
+        "roc_auc": {
+          "lower": 0.7361,
+          "upper": 0.8714,
+          "n_samples": 2000
+        },
+        "brier_score": {
+          "lower": 0.1404,
+          "upper": 0.2098,
+          "n_samples": 2000
+        }
+      }
+    },
+    "deployed_oof_calibration_curve": {
+      "strategy": "quantile",
+      "n_bins_requested": 8,
+      "prob_true": [
+        0.0,
+        0.038961,
+        0.223684,
+        0.233766,
+        0.311688,
+        0.473684,
+        0.675325,
+        0.831169
+      ],
+      "prob_pred": [
+        0.050702,
+        0.104126,
+        0.160961,
+        0.236427,
+        0.320233,
+        0.43343,
+        0.635437,
+        0.840448
+      ]
+    },
+    "deployed_curves": {
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.02,
+          0.02,
+          0.03,
+          0.03,
+          0.04,
+          0.04,
+          0.05,
+          0.05,
+          0.06,
+          0.06,
+          0.07,
+          0.07,
+          0.09,
+          0.09,
+          0.1,
+          0.1,
+          0.12,
+          0.12,
+          0.2,
+          0.2,
+          0.22,
+          0.22,
+          0.24,
+          0.24,
+          0.26,
+          0.26,
+          0.29,
+          0.29,
+          0.3,
+          0.3,
+          0.31,
+          0.31,
+          0.34,
+          0.34,
+          0.36,
+          0.36,
+          0.41,
+          0.41,
+          0.42,
+          0.42,
+          0.45,
+          0.45,
+          0.48,
+          0.48,
+          0.84,
+          0.84,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.018519,
+          0.092593,
+          0.092593,
+          0.111111,
+          0.111111,
+          0.12963,
+          0.12963,
+          0.185185,
+          0.185185,
+          0.259259,
+          0.259259,
+          0.333333,
+          0.333333,
+          0.37037,
+          0.37037,
+          0.388889,
+          0.388889,
+          0.462963,
+          0.462963,
+          0.481481,
+          0.481481,
+          0.537037,
+          0.537037,
+          0.666667,
+          0.666667,
+          0.685185,
+          0.685185,
+          0.703704,
+          0.703704,
+          0.759259,
+          0.759259,
+          0.796296,
+          0.796296,
+          0.814815,
+          0.814815,
+          0.87037,
+          0.87037,
+          0.888889,
+          0.888889,
+          0.907407,
+          0.907407,
+          0.925926,
+          0.925926,
+          0.944444,
+          0.944444,
+          0.981481,
+          0.981481,
+          1.0,
+          1.0
+        ],
+        "thresholds": [
+          null,
+          0.988467,
+          0.886701,
+          0.855964,
+          0.854462,
+          0.849569,
+          0.846444,
+          0.845068,
+          0.812826,
+          0.808275,
+          0.751011,
+          0.749614,
+          0.741286,
+          0.727142,
+          0.695004,
+          0.672829,
+          0.656579,
+          0.655144,
+          0.623325,
+          0.591559,
+          0.574624,
+          0.507058,
+          0.465055,
+          0.455205,
+          0.397224,
+          0.354678,
+          0.354645,
+          0.352299,
+          0.350805,
+          0.336625,
+          0.332031,
+          0.326219,
+          0.313717,
+          0.313128,
+          0.30591,
+          0.28832,
+          0.259993,
+          0.25844,
+          0.252083,
+          0.200654,
+          0.195198,
+          0.192618,
+          0.190823,
+          0.176488,
+          0.17198,
+          0.160759,
+          0.144869,
+          0.063215,
+          0.060732,
+          0.017512
+        ]
+      },
+      "calibration_curve": {
+        "strategy": "quantile",
+        "n_bins_requested": 8,
+        "prob_true": [
+          0.05,
+          0.0,
+          0.105263,
+          0.368421,
+          0.421053,
+          0.526316,
+          0.631579,
+          0.7
+        ],
+        "prob_pred": [
+          0.046931,
+          0.088245,
+          0.136694,
+          0.227551,
+          0.333639,
+          0.473517,
+          0.665877,
+          0.839411
+        ]
+      }
+    }
+  },
+  "calibration_note": "Deployed model uses class_weight=None for better probability calibration than class_weight='balanced'. However, probabilities still reflect the NIDDK Pima Indian adult female (age 21+) cohort prevalence (34.9% 5-year onset) and are educational estimates only \u2014 not real-world general-population risk or a medical diagnosis.",
+  "phase2_original_test_evaluation": {
+    "model_name": "LogisticRegression__8_with_preg__balanced",
+    "selection": {
+      "rule": "Highest outer-CV mean ROC-AUC; prefer LogisticRegression if within 1 CV SD of top candidate.",
+      "top_candidate": "LogisticRegression__8_with_preg__balanced",
+      "top_cv_roc_auc_mean": 0.845111,
+      "top_cv_roc_auc_std": 0.014599,
+      "simplicity_cutoff": 0.830512,
+      "best_lr_candidate": "LogisticRegression__8_with_preg__balanced",
+      "best_lr_cv_roc_auc_mean": 0.845111,
+      "selected_model": "LogisticRegression__8_with_preg__balanced",
+      "reason": "Selected top candidate LogisticRegression__8_with_preg__balanced by outer-CV mean ROC-AUC (0.8451 \u00b1 0.0146).",
+      "final_best_params": {
+        "clf__C": 0.1
+      }
+    },
+    "threshold_selection": {
+      "criterion": "Maximize F1 score on outer out-of-fold CV predicted probabilities",
+      "threshold": 0.586955,
+      "oof_f1_at_threshold": 0.68642,
+      "oof_precision_at_threshold": 0.727749,
+      "oof_recall_at_threshold": 0.649533,
+      "oof_f1_at_05": 0.682927
+    },
+    "winner_at_selected_threshold": {
+      "threshold": 0.586955,
+      "accuracy": 0.7207792207792207,
+      "precision": 0.6,
+      "recall": 0.6111111111111112,
+      "f1": 0.6055045871559633,
+      "roc_auc": 0.8103703703703704,
+      "brier_score": 0.18105209237351394,
+      "confusion_matrix": [
+        [
+          78,
+          22
+        ],
+        [
+          21,
+          33
+        ]
+      ],
+      "bootstrap_95_ci": {
+        "accuracy": {
+          "lower": 0.6494,
+          "upper": 0.7922,
+          "n_samples": 2000
+        },
+        "precision": {
+          "lower": 0.4706,
+          "upper": 0.7255,
+          "n_samples": 2000
+        },
+        "recall": {
+          "lower": 0.48,
+          "upper": 0.74,
+          "n_samples": 2000
+        },
+        "f1": {
+          "lower": 0.4906,
+          "upper": 0.7087,
+          "n_samples": 2000
+        },
+        "roc_auc": {
+          "lower": 0.7361,
+          "upper": 0.871,
+          "n_samples": 2000
+        },
+        "brier_score": {
+          "lower": 0.1487,
+          "upper": 0.2174,
+          "n_samples": 2000
+        }
+      }
+    },
+    "winner_at_05": {
+      "threshold": 0.5,
+      "accuracy": 0.7077922077922078,
+      "precision": 0.5714285714285714,
+      "recall": 0.6666666666666666,
+      "f1": 0.6153846153846154,
+      "roc_auc": 0.8103703703703704,
+      "brier_score": 0.18105209237351394,
+      "confusion_matrix": [
+        [
+          73,
+          27
+        ],
+        [
+          18,
+          36
+        ]
+      ],
+      "bootstrap_95_ci": {
+        "accuracy": {
+          "lower": 0.6362,
+          "upper": 0.7792,
+          "n_samples": 2000
+        },
+        "precision": {
+          "lower": 0.4444,
+          "upper": 0.6949,
+          "n_samples": 2000
+        },
+        "recall": {
+          "lower": 0.5385,
+          "upper": 0.7963,
+          "n_samples": 2000
+        },
+        "f1": {
+          "lower": 0.5091,
+          "upper": 0.7176,
+          "n_samples": 2000
+        },
+        "roc_auc": {
+          "lower": 0.7361,
+          "upper": 0.871,
+          "n_samples": 2000
+        },
+        "brier_score": {
+          "lower": 0.1487,
+          "upper": 0.2174,
+          "n_samples": 2000
+        }
+      }
+    },
+    "winner_oof_calibration_curve": {
+      "strategy": "quantile",
+      "n_bins_requested": 8,
+      "prob_true": [
+        0.0,
+        0.038961,
+        0.236842,
+        0.233766,
+        0.311688,
+        0.447368,
+        0.675325,
+        0.844156
+      ],
+      "prob_pred": [
+        0.079024,
+        0.161764,
+        0.247471,
+        0.352405,
+        0.461296,
+        0.587044,
+        0.774155,
+        0.91456
+      ]
+    },
+    "winner_curves": {
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.03,
+          0.03,
+          0.04,
+          0.04,
+          0.05,
+          0.05,
+          0.06,
+          0.06,
+          0.07,
+          0.07,
+          0.09,
+          0.09,
+          0.1,
+          0.1,
+          0.11,
+          0.11,
+          0.18,
+          0.18,
+          0.2,
+          0.2,
+          0.21,
+          0.21,
+          0.22,
+          0.22,
+          0.27,
+          0.27,
+          0.28,
+          0.28,
+          0.3,
+          0.3,
+          0.31,
+          0.31,
+          0.34,
+          0.34,
+          0.35,
+          0.35,
+          0.36,
+          0.36,
+          0.42,
+          0.42,
+          0.45,
+          0.45,
+          0.49,
+          0.49,
+          0.84,
+          0.84,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.018519,
+          0.092593,
+          0.092593,
+          0.111111,
+          0.111111,
+          0.166667,
+          0.166667,
+          0.314815,
+          0.314815,
+          0.333333,
+          0.333333,
+          0.37037,
+          0.37037,
+          0.407407,
+          0.407407,
+          0.462963,
+          0.462963,
+          0.481481,
+          0.481481,
+          0.5,
+          0.5,
+          0.555556,
+          0.555556,
+          0.592593,
+          0.592593,
+          0.666667,
+          0.666667,
+          0.703704,
+          0.703704,
+          0.740741,
+          0.740741,
+          0.777778,
+          0.777778,
+          0.814815,
+          0.814815,
+          0.851852,
+          0.851852,
+          0.87037,
+          0.87037,
+          0.888889,
+          0.888889,
+          0.925926,
+          0.925926,
+          0.944444,
+          0.944444,
+          0.981481,
+          0.981481,
+          1.0,
+          1.0
+        ],
+        "thresholds": [
+          null,
+          0.99517,
+          0.939961,
+          0.917205,
+          0.916755,
+          0.911534,
+          0.90013,
+          0.887132,
+          0.844832,
+          0.843304,
+          0.839377,
+          0.831397,
+          0.810305,
+          0.807403,
+          0.785116,
+          0.780093,
+          0.759131,
+          0.74206,
+          0.733622,
+          0.663045,
+          0.653034,
+          0.643094,
+          0.608849,
+          0.607851,
+          0.601242,
+          0.597917,
+          0.543296,
+          0.507941,
+          0.496246,
+          0.49409,
+          0.489484,
+          0.473029,
+          0.461131,
+          0.460872,
+          0.448423,
+          0.40449,
+          0.390598,
+          0.38807,
+          0.385226,
+          0.37601,
+          0.369773,
+          0.293135,
+          0.288412,
+          0.286497,
+          0.269452,
+          0.240784,
+          0.222071,
+          0.102758,
+          0.094854,
+          0.02901
+        ]
+      },
+      "calibration_curve": {
+        "strategy": "quantile",
+        "n_bins_requested": 8,
+        "prob_true": [
+          0.05,
+          0.0,
+          0.105263,
+          0.368421,
+          0.421053,
+          0.526316,
+          0.578947,
+          0.75
+        ],
+        "prob_pred": [
+          0.075418,
+          0.143,
+          0.219821,
+          0.34092,
+          0.483554,
+          0.626525,
+          0.789766,
+          0.910063
+        ]
+      }
+    },
+    "feature_importance": [
+      {
+        "feature": "Glucose",
+        "label": "Glucose (2-hr OGTT)",
+        "importance_mean": 0.149074,
+        "importance_std": 0.028502
+      },
+      {
+        "feature": "BMI",
+        "label": "BMI",
+        "importance_mean": 0.026142,
+        "importance_std": 0.014886
+      },
+      {
+        "feature": "Pregnancies",
+        "label": "Pregnancies",
+        "importance_mean": 0.025006,
+        "importance_std": 0.009557
+      },
+      {
+        "feature": "DiabetesPedigreeFunction",
+        "label": "Diabetes Pedigree Function",
+        "importance_mean": 0.011284,
+        "importance_std": 0.007102
+      },
+      {
+        "feature": "Age",
+        "label": "Age",
+        "importance_mean": 0.00671,
+        "importance_std": 0.004859
+      },
+      {
+        "feature": "Insulin",
+        "label": "Insulin (2-hr OGTT)",
+        "importance_mean": 0.000914,
+        "importance_std": 0.000593
+      },
+      {
+        "feature": "SkinThickness",
+        "label": "Skin Thickness (Triceps)",
+        "importance_mean": 0.000457,
+        "importance_std": 0.001459
+      },
+      {
+        "feature": "BloodPressure",
+        "label": "Blood Pressure (Diastolic)",
+        "importance_mean": -0.000123,
+        "importance_std": 0.000682
+      }
+    ]
+  },
+  "post_test_amendment": {
+    "amended": true,
+    "amended_at_utc": "2026-12-25T18:12:43.668063+00:00",
+    "made_after_test_set_viewed": true,
+    "previous_selected_model": "LogisticRegression__8_with_preg__balanced",
+    "deployed_model": "LogisticRegression__8_with_preg__none",
+    "reason": "Switched from class_weight='balanced' to class_weight=None because CV ROC-AUC is practically equal (0.8444 vs 0.8451) while CV Brier score is better (0.1508 vs 0.1600) without class-weight probability distortion.",
+    "caveat": "IMPORTANT: This amendment was made AFTER the held-out test set had been viewed for the original Phase 2 winner. Therefore, the deployed model's test metrics are NOT a fully untouched out-of-sample estimate."
+  },
+  "deployed_model_summary": {
+    "model_name": "LogisticRegression__8_with_preg__none",
+    "family": "LogisticRegression",
+    "class_weight": "none",
+    "use_pregnancies": true,
+    "features": [
+      "Pregnancies",
+      "Glucose",
+      "BloodPressure",
+      "SkinThickness",
+      "Insulin",
+      "BMI",
+      "DiabetesPedigreeFunction",
+      "Age"
+    ],
+    "final_best_params": {
+      "clf__C": 0.1
+    },
+    "cv_roc_auc_mean": 0.8443867663344408,
+    "cv_roc_auc_std": 0.01793830333452112,
+    "cv_brier_mean": 0.150848637956201,
+    "cv_brier_std": 0.008958113938730378,
+    "threshold_selection": {
+      "criterion": "Maximize F1 score on outer out-of-fold CV predicted probabilities",
+      "threshold": 0.360091,
+      "oof_f1_at_threshold": 0.68623,
+      "oof_precision_at_threshold": 0.663755,
+      "oof_recall_at_threshold": 0.71028,
+      "oof_f1_at_05": 0.64
+    }
+  }
+}

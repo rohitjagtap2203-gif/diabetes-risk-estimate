@@ -1,0 +1,209 @@
+{
+  "model_name": "LogisticRegression__8_with_preg__none",
+  "model_family": "LogisticRegression",
+  "class_weight": "none",
+  "use_pregnancies": true,
+  "features": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "invalid_zero_cols": [
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "threshold": 0.360091,
+  "threshold_criterion": "Maximize F1 score on outer out-of-fold CV predicted probabilities",
+  "best_params": {
+    "clf__C": 0.1
+  },
+  "training_feature_ranges": {
+    "Pregnancies": {
+      "min": 0.0,
+      "max": 17.0,
+      "median": 3.0,
+      "q1": 1.0,
+      "q3": 6.0
+    },
+    "Glucose": {
+      "min": 56.0,
+      "max": 199.0,
+      "median": 117.0,
+      "q1": 99.0,
+      "q3": 140.75
+    },
+    "BloodPressure": {
+      "min": 24.0,
+      "max": 122.0,
+      "median": 72.0,
+      "q1": 64.0,
+      "q3": 80.0
+    },
+    "SkinThickness": {
+      "min": 7.0,
+      "max": 99.0,
+      "median": 29.0,
+      "q1": 21.0,
+      "q3": 36.0
+    },
+    "Insulin": {
+      "min": 15.0,
+      "max": 744.0,
+      "median": 125.0,
+      "q1": 76.0,
+      "q3": 183.5
+    },
+    "BMI": {
+      "min": 18.2,
+      "max": 67.1,
+      "median": 32.4,
+      "q1": 27.6,
+      "q3": 36.6
+    },
+    "DiabetesPedigreeFunction": {
+      "min": 0.084,
+      "max": 2.329,
+      "median": 0.3825,
+      "q1": 0.245,
+      "q3": 0.6392
+    },
+    "Age": {
+      "min": 21.0,
+      "max": 81.0,
+      "median": 29.0,
+      "q1": 24.0,
+      "q3": 41.0
+    }
+  },
+  "feature_metadata": {
+    "Pregnancies": {
+      "label": "Pregnancies",
+      "unit": "count",
+      "description": "Number of times pregnant (0 is a valid value).",
+      "zero_is_missing": false,
+      "input_type": "int",
+      "hard_min": 0,
+      "hard_max": 25
+    },
+    "Glucose": {
+      "label": "Glucose (2-hr OGTT)",
+      "unit": "mg/dL",
+      "description": "Plasma glucose concentration at 2 hours in an oral glucose tolerance test (OGTT). Not a fasting glucose reading.",
+      "zero_is_missing": true,
+      "input_type": "float",
+      "hard_min": 20.0,
+      "hard_max": 500.0
+    },
+    "BloodPressure": {
+      "label": "Blood Pressure (Diastolic)",
+      "unit": "mm Hg",
+      "description": "Diastolic blood pressure.",
+      "zero_is_missing": true,
+      "input_type": "float",
+      "hard_min": 20.0,
+      "hard_max": 200.0
+    },
+    "SkinThickness": {
+      "label": "Skin Thickness (Triceps)",
+      "unit": "mm",
+      "description": "Triceps skin fold thickness.",
+      "zero_is_missing": true,
+      "input_type": "float",
+      "hard_min": 1.0,
+      "hard_max": 120.0
+    },
+    "Insulin": {
+      "label": "Insulin (2-hr OGTT)",
+      "unit": "\u00b5U/mL",
+      "description": "2-hour serum insulin measured during an oral glucose tolerance test (OGTT).",
+      "zero_is_missing": true,
+      "input_type": "float",
+      "hard_min": 1.0,
+      "hard_max": 1500.0
+    },
+    "BMI": {
+      "label": "BMI",
+      "unit": "kg/m\u00b2",
+      "description": "Body mass index (weight in kg / [height in m]\u00b2).",
+      "zero_is_missing": true,
+      "input_type": "float",
+      "hard_min": 10.0,
+      "hard_max": 80.0
+    },
+    "DiabetesPedigreeFunction": {
+      "label": "Diabetes Pedigree Function",
+      "unit": "score",
+      "description": "Genetic/family-history diabetes likelihood score calculated in the NIDDK dataset.",
+      "zero_is_missing": false,
+      "input_type": "float",
+      "hard_min": 0.01,
+      "hard_max": 5.0
+    },
+    "Age": {
+      "label": "Age",
+      "unit": "years",
+      "description": "Age in years (training dataset includes only ages 21\u201381).",
+      "zero_is_missing": false,
+      "input_type": "int",
+      "hard_min": 1,
+      "hard_max": 120
+    }
+  },
+  "dataset_documentation": {
+    "name": "Pima Indians Diabetes Database",
+    "source": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK); Smith et al. (1988)",
+    "population": "Adult females aged 21 or older of Akimel O'odham (Pima) heritage living near Phoenix, Arizona, USA.",
+    "target_definition": "Binary indicator (0/1) of whether the individual tested positive for or developed signs of diabetes mellitus within 5 years of the examination according to WHO criteria (e.g., 2-hour post-load plasma glucose >= 200 mg/dL).",
+    "ogtt_verified": true,
+    "outcome_5yr_verified": true,
+    "limitations": [
+      "Trained exclusively on adult females (age >= 21) of Pima Indian heritage; does not generalize to males, children, or broader multi-ethnic populations.",
+      "Cohort has a very high diabetes prevalence (34.9%), so predicted probabilities may overestimate risk in lower-prevalence populations.",
+      "Substantial missingness encoded as zeros: Insulin (48.7%), SkinThickness (29.6%), BloodPressure (4.6%), BMI (1.4%), and Glucose (0.7%).",
+      "Cross-sectional snapshot of 768 records without HbA1c, fasting glucose, lifestyle factors, or medication history.",
+      "Outputs are educational risk estimates only and must never be used as a medical diagnosis."
+    ]
+  },
+  "disclaimer": "Educational estimate of diabetes onset within 5 years in the NIDDK Pima Indian adult female (age 21+) study population \u2014 NOT a medical diagnosis. Glucose and Insulin are 2-hour OGTT values, not fasting values.",
+  "versions": {
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "source_sha256": {
+    "app.py": "7c1f4ab170d479e4f86683b27fcd8080036860385da6a286f4a0cc9a3c56afcf",
+    "diabetes.csv": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72"
+  },
+  "generated_at_utc": "2026-12-25T18:12:43.668063+00:00",
+  "imputer_medians": {
+    "Pregnancies": 3.0,
+    "Glucose": 117.0,
+    "BloodPressure": 72.0,
+    "SkinThickness": 29.0,
+    "Insulin": 125.0,
+    "BMI": 32.4,
+    "DiabetesPedigreeFunction": 0.3825,
+    "Age": 29.0
+  },
+  "post_test_amendment": {
+    "amended": true,
+    "amended_at_utc": "2026-12-25T18:12:43.668063+00:00",
+    "made_after_test_set_viewed": true,
+    "previous_selected_model": "LogisticRegression__8_with_preg__balanced",
+    "deployed_model": "LogisticRegression__8_with_preg__none",
+    "reason": "Switched from class_weight='balanced' to class_weight=None because CV ROC-AUC is practically equal (0.8444 vs 0.8451) while CV Brier score is better (0.1508 vs 0.1600) without class-weight probability distortion.",
+    "caveat": "IMPORTANT: This amendment was made AFTER the held-out test set had been viewed for the original Phase 2 winner. Therefore, the deployed model's test metrics are NOT a fully untouched out-of-sample estimate."
+  }
+}
