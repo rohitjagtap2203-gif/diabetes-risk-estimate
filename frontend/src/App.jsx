@@ -128,8 +128,10 @@ export default function App() {
 
           {metadata && (
             <div className="hidden sm:flex flex-col items-end text-right text-xs text-ink-muted">
-              <span className="font-mono text-ink-secondary font-medium">
-                {metadata.model_name}
+              <span className="text-ink-secondary font-medium">
+                {metadata.model_family === 'LogisticRegression'
+                  ? 'Logistic Regression'
+                  : metadata.model_family || metadata.model_name}
               </span>
               <span className="tabular-nums">
                 Study threshold:{' '}

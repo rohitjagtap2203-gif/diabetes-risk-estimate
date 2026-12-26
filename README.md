@@ -7,6 +7,43 @@ The original project files ([app.py](app.py), [mycode.py](mycode.py), and [diabe
 
 ---
 
+## Live Demo
+
+- **Frontend (Web App):** [https://diabetes-risk-web.onrender.com](https://diabetes-risk-web.onrender.com)
+- **Backend (FastAPI):** [https://diabetes-risk-api-zf56.onrender.com](https://diabetes-risk-api-zf56.onrender.com) ([`/health`](https://diabetes-risk-api-zf56.onrender.com/health) · [`/docs`](https://diabetes-risk-api-zf56.onrender.com/docs))
+
+> **Cold start note:** The backend runs on Render's free tier and sleeps when idle, so the **first request can take about a minute** to wake up.
+
+---
+
+## Screenshots
+
+### 5-Year Risk Estimate
+![5-Year Risk Estimate tab showing the optional OGTT note, grouped inputs, and lower-estimate result card](docs/screenshots/risk-estimate.png)
+
+### Model Performance
+![Model Performance tab showing the post-test amendment notice, key metrics, and baseline comparison table](docs/screenshots/model-performance.png)
+
+### Dataset Analytics
+![Dataset Analytics tab showing cohort KPIs, class balance, and zero-encoded missingness charts](docs/screenshots/dataset-analytics.png)
+
+### Feature Importance
+![Feature Importance tab showing top predictors, evaluation scope, and permutation importance bars](docs/screenshots/feature-importance.png)
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    User["User Browser"] --> Web["React + Vite + Tailwind (Render Static Site)"]
+    Web -->|"HTTPS JSON via VITE_API_URL and ALLOWED_ORIGINS"| API["FastAPI + Uvicorn (Render Free Web Service)"]
+    API --> Model["artifacts/model.joblib (Logistic Regression)"]
+    API --> Meta["artifacts/*.json (metadata, metrics, stats, importance)"]
+```
+
+---
+
 ## Project Structure
 
 ```text
@@ -36,7 +73,10 @@ diabetes-prediction-app/
 ├── tests/
 │   ├── test_ml_and_integrity.py  # Preprocessing, imputation, leakage, amendment & SHA-256 integrity
 │   └── test_api_and_validation.py # Endpoint, validation, warnings & direct-pipeline parity tests
+├── docs/
+│   └── screenshots/              # README screenshots of all four UI tabs
 ├── requirements.txt              # Pinned Python dependencies (runtime + test)
+├── render.yaml                   # Render Blueprint (Python free web service + static site)
 └── README.md
 ```
 

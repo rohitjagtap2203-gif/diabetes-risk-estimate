@@ -412,8 +412,9 @@ export default function PredictionForm({ metadata }) {
                 {group.showOgttNote && (
                   <NoticeBanner variant="info" icon={Info} className="p-3.5 rounded-xl">
                     <p>
-                      <strong>2-hour OGTT values required:</strong> In this dataset,{' '}
-                      <strong>Glucose</strong> and <strong>Insulin</strong> are measured{' '}
+                      <strong>Optional fields — 2-hour OGTT results only:</strong> You may leave{' '}
+                      <strong>Glucose</strong> and <strong>Insulin</strong> blank, but any values
+                      entered must be measured{' '}
                       <strong>2 hours after an oral glucose tolerance test (OGTT)</strong> — they
                       are <em>not</em> fasting blood values.
                     </p>
