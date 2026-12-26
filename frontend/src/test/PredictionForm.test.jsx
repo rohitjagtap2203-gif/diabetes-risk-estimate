@@ -38,6 +38,10 @@ const MOCK_METADATA = {
     DiabetesPedigreeFunction: { label: 'Diabetes Pedigree Function', unit: 'score', input_type: 'float', description: 'DPF' },
     Age: { label: 'Age', unit: 'years', input_type: 'int', description: 'Age' },
   },
+  post_test_amendment: {
+    amended: true,
+    caveat: 'IMPORTANT: Post-test amendment caveat shown on Prediction tab.',
+  },
 };
 
 beforeEach(() => {
@@ -45,7 +49,7 @@ beforeEach(() => {
 });
 
 describe('PredictionForm', () => {
-  it('submits null for blank optional fields and renders imputed values and Glucose warning', async () => {
+  it('submits null for blank optional fields, renders imputed values, lower-estimate caveat, and clears result on edit', async () => {
     const user = userEvent.setup();
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
       ok: true,
@@ -80,8 +84,12 @@ describe('PredictionForm', () => {
 
     render(<PredictionForm metadata={MOCK_METADATA} />);
 
-    // Click Blank Optional Demo button
-    await user.click(screen.getByRole('button', { name: /Blank Optional Demo/i }));
+    // Post-test amendment notice visible even before submitting
+    expect(screen.getByText(/Post-Test Amendment Notice/i)).toBeInTheDocument();
+
+    // Example values group and buttons
+    expect(screen.getByText(/Example values:/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Missing labs example/i }));
     // Inline warning appears immediately before submission
     expect(screen.getByText(/Missing Glucose makes the estimate much less reliable/i)).toBeInTheDocument();
 
@@ -98,8 +106,18 @@ describe('PredictionForm', () => {
     expect(sentBody.SkinThickness).toBeNull();
     expect(sentBody.BMI).toBeNull();
 
+    expect(screen.getByText(/below the 36\.0% study threshold/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/does not rule out diabetes, and this model misses some cases/i)
+    ).toBeInTheDocument();
     expect(screen.getByText(/Imputed Missing Inputs \(2\)/i)).toBeInTheDocument();
     expect(screen.getByText(/this estimate is much less reliable/i)).toBeInTheDocument();
+
+    // Editing an input clears the stale result immediately
+    const ageInput = screen.getByLabelText(/Age/i);
+    await user.type(ageInput, '0');
+    expect(screen.queryByText('19.8%')).not.toBeInTheDocument();
+    expect(screen.getByText(/No estimate calculated yet/i)).toBeInTheDocument();
   });
 
   it('displays out-of-training-range warning for Age below 21', async () => {
@@ -133,7 +151,7 @@ describe('PredictionForm', () => {
     });
 
     render(<PredictionForm metadata={MOCK_METADATA} />);
-    await user.click(screen.getByRole('button', { name: /Age < 21 Demo/i }));
+    await user.click(screen.getByRole('button', { name: /Age under 21 example/i }));
 
     expect(screen.getByText(/Outside training range/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Calculate 5-Year Educational Risk Estimate/i }));
@@ -180,17 +198,13 @@ describe('PredictionForm', () => {
     await user.type(glucInput, '10');
     await user.click(screen.getByRole('button', { name: /Calculate 5-Year Educational Risk Estimate/i }));
 
-    expect(
-      await screen.findByText(/Glucose must be at least 20/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Please correct the highlighted input fields/i)
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/Glucose must be at least 20/i)).toBeInTheDocument();
+    expect(screen.getByText(/Please correct the highlighted input fields/i)).toBeInTheDocument();
   });
 });
 
-describe('App backend unavailability handling', () => {
-  it('renders clear error message and start command when backend cannot be reached', async () => {
+describe('App shell', () => {
+  it('renders clear error message, retry button, and omits dev-history footer text', async () => {
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Network down'));
 
     render(<App />);
@@ -198,5 +212,27 @@ describe('App backend unavailability handling', () => {
     expect(await screen.findByText(/Backend Connection Error/i)).toBeInTheDocument();
     expect(screen.getByText(/Network down/i)).toBeInTheDocument();
     expect(screen.getByText(/uvicorn backend\.main:app --reload --port 8000/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Retry connection/i })).toBeInTheDocument();
+    expect(screen.queryByText(/app\.py/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/diabetes\.csv/i)).not.toBeInTheDocument();
+  });
+
+  it('supports keyboard arrow navigation between tabs', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, 'fetch').mockImplementation((url) => {
+      if (String(url).includes('/metadata')) {
+        return Promise.resolve({ ok: true, json: async () => MOCK_METADATA });
+      }
+      return Promise.resolve({ ok: true, json: async () => null });
+    });
+
+    render(<App />);
+    const predictTab = await screen.findByRole('tab', { name: /5-Year Risk Estimate/i });
+    predictTab.focus();
+    await user.keyboard('{ArrowRight}');
+
+    const perfTab = screen.getByRole('tab', { name: /Model Performance/i });
+    expect(perfTab).toHaveAttribute('aria-selected', 'true');
+    expect(perfTab).toHaveFocus();
   });
 });

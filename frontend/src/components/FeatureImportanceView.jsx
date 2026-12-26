@@ -1,79 +1,175 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-  ResponsiveContainer,
-  BarChart,
   Bar,
-  XAxis,
-  YAxis,
+  BarChart,
   CartesianGrid,
-  Tooltip,
   Cell,
   ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
 } from 'recharts';
-import { BarChart3, Info } from 'lucide-react';
+import { Info } from 'lucide-react';
+import { Card, ChartCard, ChartTooltip, KpiCard, NoticeBanner } from './ui';
+
+const COMPACT_LABELS = {
+  Glucose: 'Glucose (OGTT)',
+  Pregnancies: 'Pregnancies',
+  BMI: 'BMI',
+  DiabetesPedigreeFunction: 'Pedigree (DPF)',
+  Age: 'Age',
+  BloodPressure: 'Blood Pressure',
+  SkinThickness: 'Skin Thickness',
+  Insulin: 'Insulin (OGTT)',
+};
 
 export default function FeatureImportanceView({ featureImportance }) {
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1024
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    let rafId = null;
+    const onResize = () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        setViewportWidth(window.innerWidth);
+      });
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const isCompact = viewportWidth < 640;
+
   if (!featureImportance) return null;
 
   const items = featureImportance.importances || [];
+  const top1 = items[0];
+  const top2 = items[1];
+  const top3 = items[2];
+
+  const chartData = items.map((item) => ({
+    ...item,
+    displayLabel: isCompact ? COMPACT_LABELS[item.feature] || item.label : item.label,
+  }));
+
+  const isPostTest = /post-test amendment/i.test(featureImportance.evaluated_on || '');
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-          <div>
-            <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
-              <BarChart3 className="w-5 h-5 text-teal-700" />
-              Permutation Feature Importance (Deployed Model)
-            </h2>
-            <p className="text-xs text-slate-500 mt-1">
-              Mean drop in <strong>test ROC-AUC</strong> across {featureImportance.n_repeats} random permutations per feature — model:{' '}
-              <span className="font-mono">{featureImportance.model_name}</span>.
-            </p>
-          </div>
-          <span className="text-[11px] bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">
-            Evaluated on: {featureImportance.evaluated_on}
-          </span>
-        </div>
+      <div>
+        <h2 className="text-xl font-semibold text-ink tracking-tight">Feature Importance</h2>
+        <p className="text-sm text-ink-secondary mt-1">
+          Permutation importance measured as the mean drop in test ROC-AUC for{' '}
+          <span className="font-mono text-ink">{featureImportance.model_name}</span>.
+        </p>
+      </div>
 
+      {/* Key Numbers Summary */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <KpiCard
+          label="#1 Predictor"
+          value={top1 ? `+${top1.importance_mean.toFixed(3)}` : '—'}
+          subtext={top1 ? `${top1.label} (mean ROC-AUC drop)` : 'Unavailable'}
+          accent="brand"
+        />
+        <KpiCard
+          label="#2 Predictor"
+          value={top2 ? `+${top2.importance_mean.toFixed(3)}` : '—'}
+          subtext={top2 ? `${top2.label} (mean ROC-AUC drop)` : 'Unavailable'}
+        />
+        <KpiCard
+          label="#3 Predictor"
+          value={top3 ? `+${top3.importance_mean.toFixed(3)}` : '—'}
+          subtext={top3 ? `${top3.label} (mean ROC-AUC drop)` : 'Unavailable'}
+        />
+        <KpiCard
+          label="Permutations"
+          value={`${featureImportance.n_repeats} repeats`}
+          subtext="Shuffled per feature · ROC-AUC drop"
+        />
+      </div>
+
+      {/* Evaluation / Amendment Note */}
+      {featureImportance.evaluated_on && (
+        <NoticeBanner
+          variant={isPostTest ? 'warning' : 'neutral'}
+          title="Evaluation Scope"
+        >
+          Evaluated on: <strong>{featureImportance.evaluated_on}</strong>
+        </NoticeBanner>
+      )}
+
+      {/* Horizontal Bar Chart */}
+      <ChartCard
+        title="Permutation Feature Importance (Deployed Model)"
+        subtitle={`Mean drop in ROC-AUC across ${featureImportance.n_repeats} random shuffles per feature.`}
+        explanation="Longer bars indicate features whose values most strongly affect the model's ranking when shuffled; values near zero indicate little standalone impact on test ROC-AUC."
+      >
         <div className="h-96">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
-              data={items}
+              key={isCompact ? 'compact' : 'wide'}
+              data={chartData}
               layout="vertical"
-              margin={{ top: 10, right: 32, left: 40, bottom: 10 }}
+              margin={{
+                top: 8,
+                right: isCompact ? 16 : 32,
+                left: isCompact ? 4 : 16,
+                bottom: 22,
+              }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#DCE4E2" horizontal={false} />
               <XAxis
                 type="number"
+                domain={[-0.01, (dataMax) => Math.max(0.05, Math.ceil((dataMax + 0.01) * 20) / 20)]}
                 tickFormatter={(v) => v.toFixed(2)}
-                label={{ value: 'Mean ROC-AUC Drop When Shuffled', position: 'insideBottom', offset: -6, fontSize: 11 }}
+                tick={{ fontSize: isCompact ? 11 : 12, fill: '#445553' }}
+                label={{
+                  value: isCompact ? 'Mean ROC-AUC Drop' : 'Mean ROC-AUC Drop When Shuffled',
+                  position: 'insideBottom',
+                  offset: -12,
+                  fontSize: 12,
+                  fill: '#445553',
+                  style: { textAnchor: 'middle' },
+                }}
               />
               <YAxis
                 type="category"
-                dataKey="label"
-                width={175}
-                tick={{ fontSize: 12 }}
+                dataKey="displayLabel"
+                width={isCompact ? 112 : 185}
+                tick={{ fontSize: 12, fill: '#162322' }}
               />
               <Tooltip
-                formatter={(val, _name, props) => [
-                  `${Number(val).toFixed(4)} ± ${props.payload.importance_std.toFixed(4)}`,
-                  'Mean ROC-AUC drop',
-                ]}
+                content={
+                  <ChartTooltip
+                    labelFormatter={(_label, payload) => payload?.[0]?.payload?.label || ''}
+                    valueFormatter={(val, _name, props) => [
+                      `${Number(val).toFixed(4)} ± ${props.payload.importance_std.toFixed(4)}`,
+                      'Mean ROC-AUC drop',
+                    ]}
+                  />
+                }
               />
-              <ReferenceLine x={0} stroke="#64748b" />
-              <Bar dataKey="importance_mean" radius={[0, 6, 6, 0]}>
-                {items.map((item) => (
+              <ReferenceLine x={0} stroke="#64748B" />
+              <Bar dataKey="importance_mean" radius={[0, 6, 6, 0]} isAnimationActive={false}>
+                {chartData.map((item) => (
                   <Cell
                     key={item.feature}
                     fill={
                       item.importance_mean > 0.05
-                        ? '#0f766e'
+                        ? '#0F6B66'
                         : item.importance_mean > 0.01
-                          ? '#14b8a6'
+                          ? '#2C8E88'
                           : item.importance_mean > 0
-                            ? '#99f6e4'
-                            : '#cbd5e1'
+                            ? '#98CBC7'
+                            : '#CBD5E1'
                     }
                   />
                 ))}
@@ -81,56 +177,68 @@ export default function FeatureImportanceView({ featureImportance }) {
             </BarChart>
           </ResponsiveContainer>
         </div>
-      </div>
+      </ChartCard>
 
-      {/* Table + Interpretation */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100">
-            <h3 className="text-sm font-semibold text-slate-900">Exact Permutation Scores</h3>
+      {/* Exact Table + Interpretation */}
+      <div className="grid gap-6 lg:grid-cols-12 items-start">
+        <Card className="lg:col-span-7 overflow-hidden">
+          <div className="px-4 sm:px-5 py-4 border-b border-line">
+            <h3 className="text-[15px] font-semibold text-ink">Exact Permutation Scores</h3>
           </div>
-          <table className="w-full text-xs text-left">
-            <thead className="bg-slate-50 text-slate-600 uppercase tracking-wider">
-              <tr>
-                <th className="px-5 py-2.5">Rank</th>
-                <th className="px-5 py-2.5">Feature</th>
-                <th className="px-5 py-2.5 text-right">Mean ROC-AUC Drop</th>
-                <th className="px-5 py-2.5 text-right">Std Dev</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 tabular-nums">
-              {items.map((item, idx) => (
-                <tr key={item.feature} className="hover:bg-slate-50">
-                  <td className="px-5 py-2.5 font-medium text-slate-500">#{idx + 1}</td>
-                  <td className="px-5 py-2.5 font-medium text-slate-800">{item.label}</td>
-                  <td className="px-5 py-2.5 text-right font-mono">
-                    {item.importance_mean >= 0 ? '+' : ''}
-                    {item.importance_mean.toFixed(4)}
-                  </td>
-                  <td className="px-5 py-2.5 text-right font-mono text-slate-500">
-                    ±{item.importance_std.toFixed(4)}
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs text-left min-w-[420px]">
+              <thead className="bg-surface-subtle text-ink-secondary uppercase tracking-wider">
+                <tr>
+                  <th scope="col" className="px-4 sm:px-5 py-3">Rank</th>
+                  <th scope="col" className="px-4 sm:px-5 py-3">Feature</th>
+                  <th scope="col" className="px-4 sm:px-5 py-3 text-right">Mean ROC-AUC Drop</th>
+                  <th scope="col" className="px-4 sm:px-5 py-3 text-right">Std Dev</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-line/80 tabular-nums">
+                {items.map((item, idx) => (
+                  <tr key={item.feature} className="hover:bg-surface-subtle/50">
+                    <td className="px-4 sm:px-5 py-3 font-medium text-ink-muted">#{idx + 1}</td>
+                    <td className="px-4 sm:px-5 py-3 font-medium text-ink">{item.label}</td>
+                    <td className="px-4 sm:px-5 py-3 text-right font-mono text-ink">
+                      {item.importance_mean >= 0 ? '+' : ''}
+                      {item.importance_mean.toFixed(4)}
+                    </td>
+                    <td className="px-4 sm:px-5 py-3 text-right font-mono text-ink-muted">
+                      ±{item.importance_std.toFixed(4)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
 
-        <div className="lg:col-span-5 bg-teal-50/60 rounded-2xl border border-teal-200 p-5 text-xs text-teal-950 space-y-3">
-          <h3 className="text-sm font-semibold flex items-center gap-2">
-            <Info className="w-4 h-4 text-teal-700" />
-            How to Interpret These Scores
-          </h3>
-          <p>
-            <strong>Permutation importance</strong> shuffles one column at a time on the test set and measures how much ROC-AUC drops. Larger drops indicate features the model relies on most heavily for ranking risk.
-          </p>
-          <p>
-            <strong>Glucose (2-hr OGTT) dominates</strong> because 2-hour post-load glucose is directly tied to the WHO diagnostic definition of diabetes used to label the 5-year outcome. That is why leaving Glucose blank makes individual estimates much less reliable.
-          </p>
-          <p>
-            <strong>Low marginal importance does not mean zero biological relevance:</strong> features like Insulin (48.7% missing) and SkinThickness (29.6% missing) are heavily imputed and correlated with Glucose and BMI, so permuting them individually causes smaller ROC-AUC drops.
-          </p>
-        </div>
+        <NoticeBanner
+          variant="info"
+          icon={Info}
+          title="How to Interpret These Scores"
+          className="lg:col-span-5"
+        >
+          <div className="space-y-2.5">
+            <p>
+              <strong>Permutation importance</strong> shuffles one column at a time on the test set
+              and measures how much ROC-AUC drops. Larger drops indicate features the model relies on
+              most heavily for ranking risk.
+            </p>
+            <p>
+              <strong>Glucose (2-hr OGTT) dominates</strong> because 2-hour post-load glucose is
+              directly tied to the WHO diagnostic definition used to label the 5-year outcome. That
+              is why leaving Glucose blank makes individual estimates much less reliable.
+            </p>
+            <p>
+              <strong>Low marginal importance does not mean zero biological relevance:</strong>{' '}
+              features like Insulin (48.7% missing) and SkinThickness (29.6% missing) are heavily
+              imputed and correlated with Glucose and BMI, so permuting them individually causes
+              smaller ROC-AUC drops.
+            </p>
+          </div>
+        </NoticeBanner>
       </div>
     </div>
   );

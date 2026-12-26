@@ -1,12 +1,77 @@
 @import "tailwindcss";
 
+@theme {
+  --color-canvas: #F5F7F6;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EDF2F1;
+  --color-line: #DCE4E2;
+  --color-line-strong: #C3D0CD;
+
+  --color-ink: #162322;
+  --color-ink-secondary: #445553;
+  --color-ink-muted: #5B6D6B;
+
+  --color-brand: #0F6B66;
+  --color-brand-hover: #0B524E;
+  --color-brand-soft: #E8F3F2;
+  --color-brand-border: #B9DAD6;
+
+  --color-lower-text: #0F6B66;
+  --color-lower-bg: #EBF5F3;
+  --color-lower-border: #B5DCD4;
+
+  --color-elevated-text: #9A3D12;
+  --color-elevated-bg: #FDF2EC;
+  --color-elevated-border: #EFCBB8;
+  --color-elevated-bar: #C2521D;
+
+  --color-warn-text: #7C4A03;
+  --color-warn-bg: #FEF8EC;
+  --color-warn-border: #EBD39A;
+  --color-warn-icon: #B4690E;
+
+  --color-danger-text: #8B1E2D;
+  --color-danger-bg: #FDF0F2;
+  --color-danger-border: #EBC0C7;
+  --color-danger-icon: #B4233C;
+
+  --color-baseline: #64748B;
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
   }
 }
 
-/* Smooth tabular numerals for metrics and tables */
+/* Smooth tabular numerals for metrics, inputs, and tables */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Keep scrollable mobile tab bar clean without thick OS scrollbar */
+.no-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #C3D0CD transparent;
+}
+.no-scrollbar::-webkit-scrollbar {
+  height: 4px;
+}
+.no-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.no-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #C3D0CD;
+  border-radius: 9999px;
 }
