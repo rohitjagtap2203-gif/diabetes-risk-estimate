@@ -182,21 +182,35 @@ export function LoadingSkeleton() {
       role="status"
       aria-live="polite"
       aria-label="Loading dashboard data"
-      className="space-y-6 animate-pulse"
+      className="space-y-6"
     >
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-24 rounded-2xl bg-surface border border-line p-5">
-            <div className="h-3 w-24 rounded bg-surface-subtle" />
-            <div className="h-7 w-20 rounded bg-surface-subtle mt-3" />
-          </div>
-        ))}
+      <div className="rounded-2xl border border-brand-border bg-brand-soft px-4 py-3.5 text-sm text-ink flex items-start gap-3">
+        <Info className="w-4 h-4 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+        <div>
+          <p className="font-semibold text-sm leading-snug">
+            Connecting to the backend server…
+          </p>
+          <p className="text-xs text-ink-secondary mt-0.5 leading-relaxed">
+            On free hosting, the server sleeps when idle and may take about a minute to wake up on
+            the first request.
+          </p>
+        </div>
       </div>
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7 h-96 rounded-2xl bg-surface border border-line" />
-        <div className="lg:col-span-5 h-96 rounded-2xl bg-surface border border-line" />
+
+      <div className="space-y-6 animate-pulse">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-24 rounded-2xl bg-surface border border-line p-5">
+              <div className="h-3 w-24 rounded bg-surface-subtle" />
+              <div className="h-7 w-20 rounded bg-surface-subtle mt-3" />
+            </div>
+          ))}
+        </div>
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7 h-96 rounded-2xl bg-surface border border-line" />
+          <div className="lg:col-span-5 h-96 rounded-2xl bg-surface border border-line" />
+        </div>
       </div>
-      <span className="sr-only">Loading model artifacts from backend…</span>
     </div>
   );
 }

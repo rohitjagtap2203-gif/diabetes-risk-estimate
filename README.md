@@ -10,7 +10,7 @@ The original project files ([app.py](app.py), [mycode.py](mycode.py), and [diabe
 ## Project Structure
 
 ```text
-121 ML mini project/
+diabetes-prediction-app/
 ├── app.py                        # UNCHANGED original Streamlit app
 ├── mycode.py                     # UNCHANGED original standalone script
 ├── diabetes.csv                  # UNCHANGED original dataset (768 rows × 9 cols)
@@ -48,7 +48,7 @@ The original project files ([app.py](app.py), [mycode.py](mycode.py), and [diabe
 
 ### 1. Python Backend Environment
 
-From the project root (`D:\vs code\121 ML mini project`):
+From the project root:
 
 ```powershell
 python -m venv .venv

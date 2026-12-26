@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -64,9 +65,41 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-def create_app(artifacts_dir: Path | None = None) -> FastAPI:
+DEFAULT_DEV_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
+]
+
+
+def parse_allowed_origins(raw: str | None = None) -> list[str]:
+    """Return allowed CORS origins from ALLOWED_ORIGINS, or localhost defaults for dev.
+
+    Wildcard '*' is rejected so production deployments stay restricted to explicit origins.
+    """
+    value = os.getenv("ALLOWED_ORIGINS") if raw is None else raw
+    if not value or not value.strip():
+        return list(DEFAULT_DEV_ORIGINS)
+
+    origins = [item.strip().rstrip("/") for item in value.split(",") if item.strip()]
+    if "*" in origins:
+        raise ValueError("ALLOWED_ORIGINS must list explicit origin URLs and cannot contain '*'.")
+    if not origins:
+        return list(DEFAULT_DEV_ORIGINS)
+    return origins
+
+
+def create_app(
+    artifacts_dir: Path | None = None,
+    allowed_origins: list[str] | None = None,
+) -> FastAPI:
     if artifacts_dir is not None:
         store.artifacts_dir = artifacts_dir
+
+    cors_origins = parse_allowed_origins() if allowed_origins is None else allowed_origins
+    if "*" in cors_origins:
+        raise ValueError("allowed_origins must list explicit origin URLs and cannot contain '*'.")
 
     app = FastAPI(
         title="Diabetes Risk Estimate API (Educational)",
@@ -81,12 +114,7 @@ def create_app(artifacts_dir: Path | None = None) -> FastAPI:
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-            "http://localhost:4173",
-            "http://127.0.0.1:4173",
-        ],
+        allow_origins=cors_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["Content-Type"],

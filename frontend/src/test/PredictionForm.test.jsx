@@ -204,17 +204,37 @@ describe('PredictionForm', () => {
 });
 
 describe('App shell', () => {
-  it('renders clear error message, retry button, and omits dev-history footer text', async () => {
-    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Network down'));
+  it('shows waking-up notice while loading and retries cleanly after error', async () => {
+    const user = userEvent.setup();
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockRejectedValueOnce(new Error('Network down'))
+      .mockRejectedValueOnce(new Error('Network down'))
+      .mockRejectedValueOnce(new Error('Network down'))
+      .mockRejectedValueOnce(new Error('Network down'))
+      .mockImplementation((url) => {
+        if (String(url).includes('/metadata')) {
+          return Promise.resolve({ ok: true, json: async () => MOCK_METADATA });
+        }
+        return Promise.resolve({ ok: true, json: async () => null });
+      });
 
     render(<App />);
+
+    expect(
+      screen.getByText(/may take about a minute to wake up/i)
+    ).toBeInTheDocument();
 
     expect(await screen.findByText(/Backend Connection Error/i)).toBeInTheDocument();
     expect(screen.getByText(/Network down/i)).toBeInTheDocument();
     expect(screen.getByText(/uvicorn backend\.main:app --reload --port 8000/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Retry connection/i })).toBeInTheDocument();
     expect(screen.queryByText(/app\.py/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/diabetes\.csv/i)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Retry connection/i }));
+    expect(await screen.findByRole('tab', { name: /5-Year Risk Estimate/i })).toBeInTheDocument();
+    expect(await screen.findByText(/Enter Study Measurements/i)).toBeInTheDocument();
+    expect(fetchSpy.mock.calls.length).toBeGreaterThanOrEqual(8);
   });
 
   it('supports keyboard arrow navigation between tabs', async () => {

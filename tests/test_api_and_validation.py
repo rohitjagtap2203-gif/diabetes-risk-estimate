@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.main import create_app
+from backend.main import create_app, parse_allowed_origins
 from ml.preprocessing import ARTIFACTS_DIR
 
 
@@ -253,3 +253,30 @@ class TestValidationErrors:
         assert body["error"] == "Validation failed"
         fields = [f["field"] for f in body["fields"]]
         assert expected_field in fields
+
+
+class TestProductionCors:
+    def test_parse_allowed_origins_defaults_to_localhost(self):
+        origins = parse_allowed_origins("")
+        assert "http://localhost:5173" in origins
+        assert "*" not in origins
+
+    def test_parse_allowed_origins_strips_slashes_and_rejects_wildcard(self):
+        origins = parse_allowed_origins(" https://app.example.com/ , https://alt.example.com ")
+        assert origins == ["https://app.example.com", "https://alt.example.com"]
+        with pytest.raises(ValueError, match="explicit origin"):
+            parse_allowed_origins("*")
+
+    def test_cors_allows_only_configured_deployed_origin(self, monkeypatch):
+        monkeypatch.setenv("ALLOWED_ORIGINS", "https://app.example.com/")
+        prod_app = create_app(artifacts_dir=ARTIFACTS_DIR)
+        with TestClient(prod_app) as c:
+            ok = c.get("/health", headers={"Origin": "https://app.example.com"})
+            assert ok.status_code == 200
+            assert ok.headers.get("access-control-allow-origin") == "https://app.example.com"
+
+            blocked_external = c.get("/health", headers={"Origin": "https://evil.example.com"})
+            assert blocked_external.headers.get("access-control-allow-origin") is None
+
+            blocked_local = c.get("/health", headers={"Origin": "http://localhost:5173"})
+            assert blocked_local.headers.get("access-control-allow-origin") is None
